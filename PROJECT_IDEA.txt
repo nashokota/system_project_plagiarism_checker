@@ -1,0 +1,751 @@
+PROJECT IDEA  : PLAGIARISM CHECKERThat’s an ambitious (and very good) project idea 👍I’ll be honest and also strategic: “beating Turnitin” is not realistic for a student project in production scale, but building a research-grade, sophisticated plagiarism detection system that outperforms basic tools and demonstrates novel techniques absolutely is. If you frame it correctly, this can be an A+ / publication-level project.
+I’ll structure this in three layers, exactly as you asked:
+Deep learning path (what to study, in order, with reasons)
+System workflow (how a world-class plagiarism checker actually works)
+Full project plan (architecture, features, milestones, evaluation)
+I’ll also highlight what Turnitin does vs what you can innovate.
+1. DEEP LEARNING PATH (FROM ZERO → RESEARCH-GRADE)
+This is not random learning. This is a directed path.
+A. Foundations (Absolutely Mandatory)
+1. Text Processing & NLP Basics
+You must master this first.
+Topics
+Tokenization (word, sentence, subword)
+Stopwords, stemming, lemmatization
+POS tagging
+Named Entity Recognition (NER)
+TF-IDF
+N-grams (word & character)
+Why
+Traditional plagiarism detection starts here
+Character n-grams are still powerful for detecting paraphrasing
+Learn
+NLTK / spaCy
+Scikit-learn (TF-IDF, cosine similarity)
+2. Similarity & Distance Metrics
+Plagiarism detection is similarity detection.
+Must know
+Cosine similarity
+Jaccard similarity
+Levenshtein distance
+Jaro–Winkler
+BLEU / ROUGE (important for paraphrase detection)
+Why
+These form your baseline models
+Your evaluation must compare against these
+B. Intermediate Level (This is where most projects stop — you should go beyond)
+3. Semantic Representations (Embeddings)
+Topics
+Word2Vec
+GloVe
+FastText
+Sentence embeddings
+Key Models
+Sentence-BERT (SBERT)
+Universal Sentence Encoder
+Why
+Detect semantic plagiarism (same meaning, different words)
+Turnitin relies heavily on this category
+4. Paraphrase Detection
+This is the core difficulty.
+Learn
+Paraphrase Identification datasets (MRPC, PAWS, Quora Question Pairs)
+Siamese Neural Networks
+Contrastive loss / Triplet loss
+Outcome
+Your system won’t just compare strings — it compares meaning
+C. Advanced Level (This is what makes your project “sophisticated”)
+5. Transformer Models (Mandatory if you want to compete)
+Learn deeply
+BERT architecture
+RoBERTa
+DeBERTa
+Longformer (important for long documents)
+Key Concepts
+Attention mechanism
+Fine-tuning vs feature extraction
+Token limits and chunking strategies
+6. Cross-Document & Cross-Language Plagiarism
+Most systems fail here.
+Topics
+Multilingual models (mBERT, XLM-R)
+Translation-based plagiarism
+Language-agnostic sentence embeddings
+Innovation Point
+Detect plagiarism even if text is translated from another language.
+7. Stylometry (Author Fingerprinting)
+This is very rare in student projects.
+Learn
+Writing style features:
+Sentence length distribution
+Vocabulary richness
+Function word frequency
+Authorship attribution models
+Why
+Detect AI-assisted or ghost-written content
+Detect plagiarism without a known source
+D. Research & Ethics Layer (Very important for evaluation)
+8. Evaluation Metrics
+Precision / Recall / F1
+ROC-AUC
+False positives vs false negatives
+9. Academic Integrity & Ethics
+Privacy-preserving plagiarism detection
+Avoiding data leakage
+Explainability
+2. SYSTEM WORKFLOW (HOW A TOP-TIER PLAGIARISM CHECKER WORKS)
+This is a multi-layered pipeline, not a single algorithm.
+STEP 1: Document Ingestion
+Accept PDF, DOCX, TXT
+OCR for scanned PDFs
+Language detection
+STEP 2: Preprocessing
+Sentence segmentation
+Paragraph chunking
+Normalization
+Remove references & citations
+STEP 3: Multi-Layer Detection Engine
+Layer 1: Exact Match Detection
+Hashing
+Character n-grams
+Fast filtering
+Removes obvious plagiarism cheaply.
+Layer 2: Structural Similarity
+Paragraph alignment
+Sentence order similarity
+Section matching
+Layer 3: Semantic Similarity (Core Engine)
+SBERT embeddings
+Cosine similarity
+Threshold tuning
+Layer 4: Paraphrase Detection (Deep Model)
+Transformer fine-tuned for paraphrase
+Sentence-pair classification
+Layer 5: Stylometric Analysis
+Compare writing style consistency
+Detect sudden shifts
+Layer 6: Cross-Language Detection (Optional but WOW)
+Translate → compare
+Or multilingual embeddings
+STEP 4: Source Retrieval Engine
+Index documents using FAISS
+Approximate Nearest Neighbor search
+Scalable to millions of documents
+STEP 5: Explainability Layer
+This is what most systems lack
+Highlight matched sentences
+Explain similarity score
+Show paraphrase confidence
+STEP 6: Final Scoring Engine
+Weighted ensemble
+Adaptive thresholds
+Confidence intervals
+3. FULL PROJECT PLAN (ACADEMIC + TECHNICAL)
+PHASE 1: Problem Definition (Week 1–2)
+Define plagiarism types:
+Exact
+Paraphrased
+Translated
+Idea plagiarism
+Study Turnitin’s known limitations
+PHASE 2: Dataset Collection (Week 3–4)
+PAN plagiarism datasets
+Paraphrase datasets
+Synthetic plagiarism generation
+PHASE 3: Baseline Models (Week 5–6)
+TF-IDF + cosine
+N-gram overlap
+Levenshtein distance
+These become your comparison benchmarks.
+PHASE 4: Semantic Engine (Week 7–9)
+Implement SBERT
+Sentence chunking strategies
+Similarity threshold tuning
+PHASE 5: Deep Learning Engine (Week 10–12)
+Fine-tune transformer for paraphrase detection
+Siamese architecture
+Evaluate on unseen data
+PHASE 6: Advanced Features (Week 13–14)
+Choose 2–3:
+Cross-language plagiarism
+Stylometry
+AI-generated plagiarism detection
+Explainable plagiarism reports
+PHASE 7: System Integration (Week 15)
+Backend (FastAPI / Flask)
+Database (PostgreSQL / ElasticSearch)
+Vector DB (FAISS)
+PHASE 8: Evaluation & Comparison (Week 16)
+Compare against:
+TF-IDF baseline
+Open-source plagiarism tools
+Show improvements in:
+Paraphrase detection
+False positives reduction
+PHASE 9: Documentation & Defense
+Architecture diagrams
+Algorithm justification
+Ethical considerations
+Limitations & future work
+HOW YOU “BEAT TURNITIN” (REALISTIC VERSION)
+You don’t beat it by size, you beat it by novelty and clarity:
+✅ Better explainability✅ Better paraphrase detection on academic text✅ Cross-language plagiarism✅ Stylometric analysis✅ AI-assisted plagiarism detection
+That’s how examiners get impressed.
+IS THERE ANY SCOPE TO WORK WITH SEARCH ENGINE INTEGRATION?
+Yes — there is strong scope, and in fact search engine integration is one of the smartest ways to make your plagiarism checker look industrial-grade rather than “just another ML project”.
+Below I’ll explain where search engines fit, what Turnitin-like systems actually do, and how you can integrate them in a realistic, impressive way.
+1. WHY SEARCH ENGINES MATTER IN PLAGIARISM DETECTION
+Plagiarism detection has two hard problems:
+Finding candidate sources (retrieval problem)
+Verifying plagiarism (similarity & semantics problem)
+🔥 Most student projects only solve #2🔥 Real systems are dominated by #1
+Search engines are perfect for candidate source retrieval.
+2. WHERE SEARCH ENGINE INTEGRATION FITS IN YOUR SYSTEM
+High-level pipeline (with search engine)
+User Document
+↓
+Sentence / Paragraph Chunking
+↓
+Query Generator
+↓
+Search Engine (Web / Local Index)
+↓
+Top-K Candidate Documents
+↓
+Deep Similarity & Paraphrase Models
+↓
+Explainable Plagiarism Report
+The search engine reduces the search space from billions of pages → top 50–200 candidates.
+3. TYPES OF SEARCH ENGINE INTEGRATION (VERY IMPORTANT)
+1️⃣ Public Web Search Engines (Google/Bing-like)
+Purpose: Detect plagiarism from the internet
+How
+Generate search queries from:
+Key sentences
+Rare n-grams
+Named entities
+Send queries via API
+Retrieve URLs + snippets
+Crawl the pages
+Compare locally
+Skills involved
+Query formulation
+Result ranking
+Web scraping (ethics-aware)
+⚠️ Limitation
+Google Search API is paid and restricted
+Direct scraping violates ToS (important to mention in report)
+2️⃣ Custom Search Engine (RECOMMENDED FOR PROJECT)
+This is where you shine.
+You build your own search engine using:
+Elasticsearch / OpenSearch
+Apache Solr
+Whoosh (lightweight)
+Index
+Academic papers
+Student submissions
+Wikipedia
+Open-access journals
+Why examiners love this
+You demonstrate Information Retrieval + NLP + ML + Systems
+3️⃣ Hybrid Search (BEST ARCHITECTURE)
+Combine:
+Lexical search (BM25)
+Semantic search (vector embeddings)
+This is state-of-the-art.
+4. SEARCH ENGINE TECHNIQUES YOU SHOULD IMPLEMENT
+A. Query Generation (Very Important)
+Naive queries fail.
+Techniques
+Extract:
+Longest unique sentence
+Sentences with named entities
+Generate multiple queries per paragraph
+Remove stopwords intelligently
+Example:
+"deep learning based plagiarism detection system"
+B. Candidate Retrieval
+Use:
+BM25 scoring
+Top-K retrieval (K = 50–200)
+C. Re-ranking with ML
+Once candidates are retrieved:
+SBERT similarity
+Paraphrase classifier
+Structural alignment score
+Final score = weighted ensemble
+5. SEMANTIC SEARCH ENGINE (THIS IS ADVANCED)
+Tools
+FAISS
+Milvus
+Pinecone (cloud)
+Elasticsearch vector search
+Workflow
+Convert all indexed documents into sentence embeddings
+Store vectors
+Query using document embeddings
+Retrieve semantically similar documents
+This catches heavily paraphrased plagiarism.
+6. CROSS-LANGUAGE SEARCH (HIGH IMPACT FEATURE)
+Two approaches
+Approach 1: Translate → Search → Compare
+Translate text to English
+Search English corpus
+Approach 2: Language-agnostic embeddings (BEST)
+Use XLM-R / LaBSE
+Same vector space for all languages
+7. HOW TURNITIN USES SEARCH (SIMPLIFIED)
+Turnitin:
+Maintains massive proprietary indexes
+Uses:
+N-grams
+Semantic similarity
+Stylometry
+Does not rely solely on Google
+👉 Your system can’t match their size👉 But you can replicate the architecture
+8. WHAT MAKES YOUR PROJECT “NEXT-LEVEL”
+Features examiners love
+✅ Custom search engine✅ Hybrid lexical + semantic retrieval✅ Query optimization logic✅ Efficient indexing✅ Explainable retrieval results
+9. SUGGESTED TECH STACK
+Backend
+Python
+FastAPI
+Search Engine
+Elasticsearch / OpenSearch
+Vector DB
+FAISS / Elastic Vector Search
+NLP
+spaCy
+HuggingFace Transformers
+10. HOW TO PRESENT THIS IN YOUR PROJECT REPORT
+Use these terms (VERY IMPORTANT):
+Candidate Source Retrieval
+Hybrid Information Retrieval
+Two-stage Retrieval and Verification Pipeline
+Approximate Nearest Neighbor Search
+Semantic Re-ranking
+These keywords signal research-level understanding.
+11. REALISTIC CLAIM YOU CAN MAKE
+“Our system outperforms traditional plagiarism detectors in identifying paraphrased and cross-language plagiarism while maintaining efficient retrieval through hybrid search engine integration.”
+That’s strong, honest, and defensible.
+okay now lets say i have 12 weeks in my hand to learn and build the project . no give me the final learning roadmap and proper plan
+Perfect. With 12 weeks, we must be brutally realistic, structured, and outcome-driven.What follows is a final, no-fluff roadmap that balances learning + building in parallel, and ends with a defensible, sophisticated plagiarism detection system that examiners will respect.
+This is not a generic study plan — it is a project execution blueprint.
+🎯 FINAL GOAL (WHAT YOU WILL HAVE AT WEEK 12)
+By the end of Week 12, you will have:
+✅ A hybrid plagiarism detection system✅ Search engine–based candidate retrieval (BM25 + semantic)✅ Paraphrase-aware semantic similarity✅ Explainable plagiarism reports✅ A clearly evaluated system beating TF-IDF & basic tools✅ A strong academic report + demo
+🧠 CORE PRINCIPLE (IMPORTANT)
+Learn only what you immediately implement
+No passive learning. Every week produces code + measurable output.
+🗺️ 12-WEEK FINAL LEARNING & BUILD PLAN
+🔹 WEEK 1 — Foundations + System Vision
+Learn
+What plagiarism actually is (types)
+End-to-end plagiarism detection architecture
+NLP preprocessing basics
+Topics
+Tokenization
+Sentence segmentation
+N-grams
+TF-IDF
+Cosine similarity
+Build
+✔ Document ingestion (TXT, PDF)✔ Sentence & paragraph chunker✔ Basic TF-IDF similarity checker
+Deliverable
+Baseline plagiarism detector
+Architecture diagram v1
+🔹 WEEK 2 — Information Retrieval (Search Engine Basics)
+Learn
+Information Retrieval (IR) fundamentals
+Inverted index
+BM25 ranking
+Tools
+Elasticsearch / OpenSearch
+Build
+✔ Custom document index✔ BM25-based candidate retrieval✔ Query generation from text chunks
+Deliverable
+Search-based plagiarism retrieval
+Top-K source documents
+🔹 WEEK 3 — Hybrid Search (Lexical + Semantic)
+Learn
+Why lexical search fails on paraphrases
+Sentence embeddings
+Semantic search concepts
+Tools
+Sentence-BERT
+FAISS or Elastic vector search
+Build
+✔ Sentence embeddings pipeline✔ Semantic similarity search✔ Combine BM25 + embeddings
+Deliverable
+Hybrid search engine
+Comparison: BM25 vs semantic
+🔹 WEEK 4 — Similarity & Scoring Engine
+Learn
+Similarity metrics deeply
+Threshold tuning
+False positives vs false negatives
+Build
+✔ Sentence-level similarity scoring✔ Paragraph-level aggregation✔ Weighted similarity engine
+Deliverable
+Configurable scoring engine
+Visual similarity heatmap (optional)
+🔹 WEEK 5 — Paraphrase Detection (CORE DIFFERENTIATOR)
+Learn
+Paraphrase identification
+Siamese networks
+Contrastive learning
+Tools
+HuggingFace Transformers
+Pretrained paraphrase models
+Build
+✔ Sentence-pair paraphrase classifier✔ Integrate into similarity pipeline
+Deliverable
+Paraphrase-aware plagiarism detection
+🔹 WEEK 6 — Transformer Fine-Tuning (ADVANCED)
+Learn
+BERT internals
+Fine-tuning vs inference
+Chunking long documents
+Build
+✔ Fine-tune SBERT / RoBERTa on paraphrase data✔ Improve detection accuracy
+Deliverable
+Custom-trained paraphrase model
+Evaluation metrics
+🔹 WEEK 7 — Explainability (EXAMINER GOLD)
+Learn
+Explainable AI (XAI) basics
+Human-readable similarity
+Build
+✔ Highlight plagiarized sentences✔ Show similarity scores per section✔ Source alignment view
+Deliverable
+Explainable plagiarism report
+🔹 WEEK 8 — Stylometry (HIGH-IMPACT FEATURE)
+Learn
+Writing style analysis
+Authorship attribution
+Features
+Sentence length variance
+Vocabulary richness
+Function word usage
+Build
+✔ Stylometric profile per document✔ Detect writing style shifts
+Deliverable
+Style-based plagiarism suspicion module
+🔹 WEEK 9 — Cross-Language Plagiarism (OPTIONAL BUT WOW)
+Learn
+Multilingual embeddings
+Cross-lingual similarity
+Tools
+XLM-R / LaBSE
+Build
+✔ Language-agnostic embedding search✔ Cross-language plagiarism detection
+Deliverable
+Multi-language plagiarism demo
+🔹 WEEK 10 — System Integration & Backend
+Learn
+API design
+System scalability
+Tools
+FastAPI
+PostgreSQL
+Elasticsearch
+FAISS
+Build
+✔ End-to-end API✔ Modular detection pipeline✔ Result storage
+Deliverable
+Fully integrated backend system
+🔹 WEEK 11 — Evaluation & Benchmarking
+Learn
+Experimental design
+Dataset bias
+Statistical evaluation
+Build
+✔ Evaluation on PAN datasets✔ Compare:
+TF-IDF
+BM25
+Semantic search
+Hybrid model
+Deliverable
+Evaluation tables & graphs
+Performance comparison
+🔹 WEEK 12 — Final Polish & Documentation
+Build
+✔ UI / dashboard (basic is enough)✔ Demo video✔ Final report
+Documentation
+Architecture diagrams
+Algorithms explained
+Ethical considerations
+Limitations & future work
+Deliverable
+🎯 Project submission ready
+📊 FINAL SYSTEM ARCHITECTURE (SUMMARY)
+User Document
+↓
+Preprocessing
+↓
+Query Generator
+↓
+Hybrid Search Engine
+├── BM25 (Elasticsearch)
+└── Semantic Search (SBERT + FAISS)
+↓
+Deep Similarity & Paraphrase Detection
+↓
+Stylometric Analysis
+↓
+Explainable Scoring Engine
+↓
+Final Plagiarism Report
+🧪 DATASETS YOU MUST USE
+PAN Plagiarism Corpus
+Quora Question Pairs
+PAWS
+Synthetic paraphrase generation
+🎓 HOW TO SELL THIS PROJECT TO EXAMINERS
+Use these phrases:
+“Two-stage retrieval and verification architecture”
+“Hybrid lexical–semantic search”
+“Paraphrase-aware plagiarism detection”
+“Explainable similarity scoring”
+“Cross-language plagiarism detection”
+⚠️ IMPORTANT REALITY CHECK
+You are not competing with Turnitin’s scale, you are competing with:
+❌ Weak student projects❌ Single-algorithm detectors
+And you will win comfortably.
+🔜 Next Steps (Tell Me What You Want)
+I can now:1️⃣ Break each week into daily tasks2️⃣ Provide exact learning resources per topic3️⃣ Design database schemas4️⃣ Give code skeletons5️⃣ Help write proposal + abstract
+Just say the word.
+1️⃣ Break each week into daily tasks 2️⃣ Provide exact learning resources per topic
+Excellent — this is where your project becomes execution-ready.
+Below is a final, disciplined 12-week plan, broken into daily tasks, and exact learning resources per topic (videos, docs, papers).This is designed so that every day produces learning + code.
+⏱️ Assumption: ~3–4 focused hours/day🧠 Rule: Learn in the morning, build in the evening
+🔵 WEEK 1 — NLP & PLAGIARISM FOUNDATIONS
+Goal
+Understand plagiarism types + build a TF-IDF baseline system
+Day 1 — Problem Understanding
+Learn
+Types of plagiarism (exact, paraphrase, mosaic, translation)
+How plagiarism detectors are evaluated
+Resources
+PAN Plagiarism Overview (PAN CLEF)
+Research paper: A Survey on Plagiarism Detection
+Build
+Write problem statement
+Define plagiarism types your system will handle
+Day 2 — Text Preprocessing
+Learn
+Tokenization, normalization, stopwords
+Resources
+spaCy NLP 101
+NLTK Book – Chapters 1 & 2
+Build
+Text cleaner
+Sentence & paragraph splitter
+Day 3 — N-grams & Similarity
+Learn
+Word vs character n-grams
+Cosine similarity
+Resources
+Scikit-learn TF-IDF docs
+Cosine similarity explanation (IR basics)
+Build
+N-gram generator
+Cosine similarity function
+Day 4 — TF-IDF Engine
+Learn
+TF-IDF mathematically
+Sparse vector representation
+Resources
+“TF-IDF Clearly Explained” (YouTube – StatQuest)
+sklearn.feature_extraction.text
+Build
+TF-IDF vectorizer
+Sentence-level similarity
+Day 5 — Baseline Detector
+Build
+Compare two documents
+Output similarity %
+Deliverable
+Baseline plagiarism checker
+Day 6 — Evaluation Basics
+Learn
+Precision, Recall, F1
+False positives vs negatives
+Resources
+sklearn metrics docs
+Build
+Simple evaluation script
+Day 7 — Documentation
+Architecture diagram v1
+Write baseline limitations
+🔵 WEEK 2 — SEARCH ENGINE & INFORMATION RETRIEVAL
+Goal
+Build BM25-based source retrieval
+Day 1 — IR Fundamentals
+Learn
+Inverted index
+BM25 scoring
+Resources
+“Information Retrieval” (Manning et al.) – Ch 1–3
+Elasticsearch BM25 docs
+Day 2 — Elasticsearch Setup
+Learn
+Index, document, analyzer
+Resources
+Elasticsearch Getting Started
+Build
+Create index
+Load sample documents
+Day 3 — Query Generation
+Learn
+Keyword extraction
+Rare-term selection
+Resources
+RAKE keyword extraction
+spaCy NER tutorial
+Build
+Sentence-to-query generator
+Day 4 — Candidate Retrieval
+Build
+Retrieve top-K documents
+Store scores
+Day 5 — Integration
+Build
+TF-IDF + search pipeline
+Day 6 — Testing
+Test paraphrased queries
+Analyze failures
+Day 7 — Documentation
+Retrieval pipeline diagram
+🔵 WEEK 3 — SEMANTIC SEARCH (SBERT)
+Goal
+Detect semantic plagiarism
+Day 1 — Word & Sentence Embeddings
+Learn
+Word2Vec vs Sentence embeddings
+Resources
+Sentence-BERT paper
+HuggingFace SBERT docs
+Day 2 — SBERT Implementation
+Build
+Encode sentences
+Cosine similarity
+Day 3 — Vector Search
+Learn
+Approximate Nearest Neighbors
+Resources
+FAISS tutorial
+Build
+FAISS index
+Day 4 — Hybrid Search
+Build
+BM25 + semantic retrieval
+Day 5 — Comparison
+Build
+Compare lexical vs semantic results
+Day 6 — Threshold Tuning
+Learn
+ROC curves
+Build
+Optimal similarity threshold
+Day 7 — Documentation
+🔵 WEEK 4 — SCORING & AGGREGATION
+Goal
+Convert sentence similarity → document plagiarism score
+Day 1 — Aggregation Strategies
+Learn
+Max, mean, weighted scoring
+Resources
+IR ranking aggregation papers
+Day 2 — Structural Similarity
+Build
+Paragraph alignment
+Day 3 — Final Score Engine
+Build
+Weighted scoring system
+Day 4 — Visualization
+Build
+Sentence similarity heatmap
+Day 5 — Stress Testing
+Day 6–7 — Cleanup + Docs
+🔵 WEEK 5 — PARAPHRASE DETECTION (CORE)
+Goal
+Detect heavily reworded plagiarism
+Day 1 — Paraphrase Theory
+Learn
+Siamese networks
+Contrastive loss
+Resources
+Quora Question Pairs
+PAWS dataset paper
+Day 2 — Pretrained Models
+Build
+Sentence-pair classifier
+Day 3 — Integration
+Build
+Add paraphrase confidence score
+Day 4 — Evaluation
+Build
+Accuracy vs TF-IDF
+Day 5–7 — Optimization & Docs
+🔵 WEEK 6 — TRANSFORMER FINE-TUNING
+Goal
+Custom paraphrase model
+Day 1 — Transformer Internals
+Resources
+“Illustrated Transformer”
+HuggingFace course (Ch 1–3)
+Day 2–3 — Fine-Tuning
+Build
+Fine-tune SBERT
+Day 4 — Inference Optimization
+Day 5 — Evaluation
+Day 6–7 — Documentation
+🔵 WEEK 7 — EXPLAINABILITY
+Goal
+Make results human-understandable
+Daily Tasks
+Sentence highlighting
+Source alignment
+Confidence explanations
+Resources
+Explainable AI basics (XAI)
+🔵 WEEK 8 — STYLOMETRY
+Goal
+Detect writing style inconsistencies
+Learn
+Authorship attribution
+Resources
+Stylometry survey papers
+Build
+Style feature extractor
+Change-point detection
+🔵 WEEK 9 — CROSS-LANGUAGE (OPTIONAL BUT ELITE)
+Resources
+LaBSE paper
+XLM-R docs
+Build
+Language-agnostic embeddings
+🔵 WEEK 10 — BACKEND & SYSTEM
+Tools
+FastAPI
+PostgreSQL
+Build
+REST APIs
+Pipeline orchestration
+🔵 WEEK 11 — EVALUATION
+Datasets
+PAN plagiarism corpus
+Output
+Tables
+Graphs
+Comparison charts
+🔵 WEEK 12 — FINALIZATION
+Deliverables
+Demo
+Report
+Architecture diagrams
+Defense preparation
+🏆 FINAL ADVICE (IMPORTANT)
+If time runs short:DO NOT CUT❌ Hybrid search❌ Paraphrase detection
+CUT✅ UI polish✅ Extra datasets

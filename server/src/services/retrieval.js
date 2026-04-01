@@ -1,0 +1,10 @@
+function tokenize(text) { 
+  const tokens = text.toLowerCase().match(/[a-z0-9]+/g); 
+  if (!tokens) { return []; } 
+  return tokens; 
+} 
+function termFreq(tokens) { const map = new Map(); tokens.forEach(function (t) { map.set(t, (map.get(t) ? map.get(t) : 0) + 1); }); return map; } 
+function documentFreq(candidates) { const df = new Map(); candidates.forEach(function (doc) { const seen = new Set(tokenize(doc.cleanedText)); seen.forEach(function (term) { df.set(term, (df.get(term) ? df.get(term) : 0) + 1); }); }); return df; } 
+function bm25(queryTokens, docTokens, df, corpusSize, avgLen) { const k1 = 1.4; const b = 0.75; const tf = termFreq(docTokens); let score = 0; queryTokens.forEach(function (term) { const f = tf.get(term) ? tf.get(term) : 0; if (f === 0) { return; } const dfi = df.get(term) ? df.get(term) : 0; const idf = Math.log(1 + (corpusSize - dfi + 0.5) / (dfi + 0.5)); const denom = f + k1 * (1 - b + b * (docTokens.length / avgLen)); score += idf * (f * (k1 + 1)) / denom; }); return score; } 
+export function buildQueries(sentences) { const ranked = sentences.slice().sort(function (a, b) { return b.length - a.length; }); return ranked.slice(0, 6).map(function (s) { return tokenize(s).slice(0, 12).join(' '); }).filter(function (q) { return q.length > 0; }); } 
+export function retrieveCandidates(sentences, candidates, topK) { if (candidates.length === 0) { return []; } const queries = buildQueries(sentences); const df = documentFreq(candidates); const corpusSize = candidates.length; let avgLen = 1; candidates.forEach(function (doc) { avgLen += tokenize(doc.cleanedText).length; }); avgLen = avgLen / candidates.length; const scored = candidates.map(function (doc) { const docTokens = tokenize(doc.cleanedText); let total = 0; queries.forEach(function (q) { total += bm25(tokenize(q), docTokens, df, corpusSize, avgLen); }); return { doc: doc, retrievalScore: Number(total.toFixed(4)) }; }); scored.sort(function (a, b) { return b.retrievalScore - a.retrievalScore; }); return scored.slice(0, topK ? topK : 50); } 
